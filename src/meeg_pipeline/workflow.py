@@ -1616,7 +1616,7 @@ def derivative_files_to_dataframe(config: PipelineConfig) -> pd.DataFrame:
 
     return pd.DataFrame(
         {
-            "path": [str(path.relative_to(config.paths.bids_root)) for path in files],
+            "path": [str(path.relative_to(derivatives_root)) for path in files],
             "size_mb": [round(path.stat().st_size / 1024**2, 4) for path in files],
         }
     )

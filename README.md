@@ -1280,6 +1280,9 @@ python scripts/smoke_test.py pipeline-test-project
 
 On Windows PowerShell use `cd ~\MEEG\meeg-pipeline` for the first line.
 
+A step-by-step guide for testing on Windows (in German, from installation to
+interactive windows) is in [docs/tutorial-windows-test.md](docs/tutorial-windows-test.md).
+
 `make_test_project.py` builds a small project with three pseudo-subjects, an
 empty-room recording and fsaverage scaled to the head shape (`scaled_template`).
 `smoke_test.py` runs the notebooks one after another without Jupyter or GUI (the

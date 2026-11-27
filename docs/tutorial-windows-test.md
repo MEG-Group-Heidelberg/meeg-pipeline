@@ -137,23 +137,52 @@ Fall zurück, auch wenn alles `PASS` ist.
 ## 5. Selbst ausprobieren: Notebooks und Abbildungen
 
 Der automatische Test prüft nur, ob Fehler auftreten. Hier schaust du dir an, ob
-die Pipeline auch im normalen Arbeitsablauf (Jupyter, Abbildungen, interaktive
+die Pipeline auch im normalen Arbeitsablauf (Notebooks, Abbildungen, interaktive
 Fenster) unter Windows funktioniert.
 
-### 5.1 Jupyter starten
+### 5.1 Notebook-Programm starten
+
+Die Analyse-Schritte sind Jupyter-Notebooks (`.ipynb`). Öffnen kannst du sie mit
+einem der folgenden Programme, nimm das, was dir am liebsten ist. Wichtig ist bei
+allen nur, dass sie die Python-Umgebung aus Schritt 2 verwenden:
+`C:\Users\<dein Name>\MEEG\.venv\Scripts\python.exe`
+
+**JupyterLab** (läuft im Browser, ist schon installiert):
 
 ```powershell
 cd ~\MEEG\meeg-pipeline\pipeline-test-project
+~\MEEG\.venv\Scripts\Activate.ps1
 jupyter lab
 ```
 
-Im Browser öffnet sich JupyterLab. Links siehst du die Ordner des Projekts.
-Rechts oben im Notebook sollte als Kernel „Python 3 (ipykernel)“ stehen.
+Im Browser öffnet sich JupyterLab, links siehst du die Ordner des Projekts. Als
+Kernel steht rechts oben „Python 3 (ipykernel)“; das ist automatisch die richtige
+Umgebung. Beenden: im PowerShell-Fenster **Strg+C**.
+
+**VS Code** ([code.visualstudio.com](https://code.visualstudio.com/)):
+
+1. Erweiterungen „Python“ und „Jupyter“ (beide von Microsoft) installieren.
+2. **File → Open Folder** → `C:\Users\<dein Name>\MEEG\meeg-pipeline\pipeline-test-project`.
+3. Beim ersten Notebook oben rechts auf **Select Kernel** → **Python Environments**
+   → die Umgebung unter `MEEG\.venv` wählen. Steht sie nicht in der Liste:
+   **Enter interpreter path** und den Pfad oben eingeben.
+
+**PyCharm** ([jetbrains.com/pycharm](https://www.jetbrains.com/pycharm/)):
+
+1. **File → Open** → den Ordner `pipeline-test-project` öffnen.
+2. **Settings → Project → Python Interpreter → Add Interpreter → Add Local
+   Interpreter → Select existing** → den Pfad oben eingeben.
+3. Ein Notebook öffnen und die Zellen ausführen. Je nach PyCharm-Version und
+   Lizenz kann PyCharm Notebooks nur anzeigen, aber nicht ausführen; dann bitte
+   JupyterLab oder VS Code nehmen.
+
+Die Menüs heißen in den Programmen unterschiedlich. „Alle Zellen ausführen“ ist in
+JupyterLab **Run → Run All Cells**, in VS Code der Knopf **Run All** über dem
+Notebook, in PyCharm **Run All** in der Notebook-Werkzeugleiste.
 
 ### 5.2 Projektübersicht
 
-Öffne `notebooks/00_project_summary.ipynb` und führe alle Zellen aus
-(Menü **Run → Run All Cells**). Dieses Notebook verändert nichts, es zeigt nur,
+Öffne `notebooks/00_project_summary.ipynb` und führe alle Zellen aus. Dieses Notebook verändert nichts, es zeigt nur,
 welche Schritte für welchen Probanden fertig sind. Prüfe, ob alle Zellen ohne
 Fehlermeldung durchlaufen und die drei Probanden `sub-0001` bis `sub-0003` in den
 Tabellen auftauchen.
@@ -169,7 +198,7 @@ ausführst, ändere zwei Stellen, damit am Ende Abbildungen erscheinen:
    `INSPECT_TASK = "example"` → `INSPECT_TASK = "audvis"` und
    `INSPECT_CONDITION = "example_condition"` → `INSPECT_CONDITION = "left_auditory"`
 
-Dann alle Zellen ausführen (**Run → Run All Cells**). Die evozierten Antworten
+Dann alle Zellen ausführen. Die evozierten Antworten
 existieren schon vom Gesamttest, deshalb werden sie nicht neu berechnet
 (Status `exists`), das ist so gewollt. Ganz am Ende öffnet sich ein eigenes
 Fenster mit der gemittelten Hirnantwort auf den Ton links (ein Teilbild je
@@ -180,16 +209,20 @@ Die Änderungen im Notebook musst du nicht speichern.
 
 ### 5.4 Interaktives Fenster (Qt)
 
-Lege mit **File → New → Notebook** ein neues Notebook an und führe diese Zelle
-aus:
+Lege ein neues, leeres Notebook an (JupyterLab: **File → New → Notebook**;
+VS Code: **File → New File → Jupyter Notebook**; PyCharm: Rechtsklick auf den
+Projektordner → **New → Jupyter Notebook**), wähle wie in 5.1 die Umgebung aus
+und führe diese Zelle aus:
 
 ```python
 %matplotlib qt
+from pathlib import Path
 import mne
 mne.viz.set_browser_backend("qt")
 print(mne.viz.get_browser_backend())
 
-raw = mne.io.read_raw_fif("rawdata/sub-0001/meg/sub-0001_task-audvis_meg.fif")
+project = Path.home() / "MEEG" / "meeg-pipeline" / "pipeline-test-project"
+raw = mne.io.read_raw_fif(project / "rawdata" / "sub-0001" / "meg" / "sub-0001_task-audvis_meg.fif")
 raw.plot(block=True)
 ```
 
@@ -199,7 +232,6 @@ Scrolle ein wenig durch (Pfeiltasten), klicke auf einen Kanal (er wird als
 Schließe dann das Fenster. Erst danach ist das Notebook wieder bedienbar.
 
 Das neue Notebook kannst du anschließend ohne Speichern schließen.
-JupyterLab beendest du im PowerShell-Fenster mit **Strg+C**.
 
 ## 6. Was du zurückschickst
 
@@ -208,6 +240,7 @@ Bitte schicke zurück:
 1. die Datei `pipeline-test-project\smoke_test_report.md`,
 2. eine kurze Notiz mit:
    - Windows-Version (Einstellungen → System → Info) und Ausgabe von `py --version`,
+   - mit welchem Programm du die Notebooks geöffnet hast (JupyterLab, VS Code, PyCharm),
    - bei welchem Schritt dieser Anleitung es Probleme gab, mit der **vollständigen
      Fehlermeldung** (als Text kopieren, nicht als Foto; bei längeren Ausgaben
      reicht ein Screenshot zusätzlich),

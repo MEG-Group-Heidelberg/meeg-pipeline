@@ -19,6 +19,44 @@ Kopiere die Befehle blockweise und drücke danach Enter.
 
 ---
 
+## 0. Kurze Einführung: Arbeiten im Terminal
+
+Falls du noch nie mit PowerShell oder einem Terminal gearbeitet hast: Mehr als das
+Folgende brauchst du für die Tutorials nicht.
+
+**PowerShell öffnen:** Startmenü → „PowerShell“ oder „Terminal“ eingeben → öffnen.
+Unter Windows 11 öffnet „Terminal“ automatisch eine PowerShell. Du siehst eine
+Eingabezeile wie `PS C:\Users\<dein Name>>`. Der Pfad davor ist der Ordner, in dem
+du gerade „stehst“.
+
+**Die wichtigsten Befehle:**
+
+| Befehl | Was er tut |
+| --- | --- |
+| `pwd` | zeigt den Ordner, in dem du gerade bist |
+| `ls` | listet die Dateien und Ordner darin auf |
+| `cd MEEG` | wechselt in den Unterordner `MEEG` |
+| `cd ..` | geht einen Ordner nach oben |
+| `cd ~` | geht in deinen Benutzerordner (`C:\Users\<dein Name>`); `~\MEEG` ist also `C:\Users\<dein Name>\MEEG` |
+| `explorer .` | öffnet den aktuellen Ordner im Windows-Explorer |
+| `cls` | leert das Fenster |
+
+**Praktische Tasten:**
+
+- **Einfügen:** Rechtsklick ins Fenster oder **Strg+V**. Mehrzeilige Blöcke aus
+  dieser Anleitung kannst du am Stück einfügen.
+- **Tab** vervollständigt Datei- und Ordnernamen (z. B. `cd pip` + Tab).
+- **Pfeil nach oben** holt den letzten Befehl zurück, praktisch zum Wiederholen.
+- **Strg+C** bricht einen laufenden Befehl ab (aber Vorsicht: In einigen
+  Fenstern kopiert Strg+C markierten Text, statt abzubrechen).
+- Ein Befehl ist fertig, wenn wieder die Eingabezeile `PS ...>` erscheint. Rote
+  Schrift bedeutet einen Fehler: Den Text dann kopieren und mitschicken.
+
+**Zum Weiterlesen** (optional, englisch): die Einführung
+[„Introduction to PowerShell“ von Programming Historian](https://programminghistorian.org/en/lessons/intro-to-powershell)
+(für Einsteiger aus der Forschung, erklärt Ordner wechseln, anlegen usw.) und das
+Microsoft-Lernmodul [„Introduction to PowerShell“](https://learn.microsoft.com/en-us/training/modules/introduction-to-powershell).
+
 ## 1. Python und Git prüfen
 
 ```powershell

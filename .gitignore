@@ -24,6 +24,7 @@ env/
 .mypy_cache/
 
 # Data/results should not go into the library repo
+pipeline-test-project/
 data/
 sourcedata/
 derivatives/

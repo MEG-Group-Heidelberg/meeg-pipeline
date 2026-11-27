@@ -3624,11 +3624,12 @@ def morphed_source_estimate_qc_to_dataframe(
 
     rows: list[dict[str, Any]] = []
     for _, row in candidate_table.iterrows():
-        path = Path(row.get("path", ""))
+        raw_path = row.get("path", "")
+        path = Path(raw_path) if isinstance(raw_path, str) and raw_path else Path()
         subject_to = str(row.get("subject_to", _effective_morph_subject_to(config)))
         try:
-            if not path.exists():
-                raise FileNotFoundError(path)
+            if not path.is_file():
+                raise FileNotFoundError(path if raw_path else "no output path (step did not write a file)")
             stc = mne.read_source_estimate(path, subject=subject_to)
             data = stc.data
             rows.append(
@@ -4658,7 +4659,7 @@ def epoch_label_time_course_input_overview_to_dataframe(
         task = entities["task"]
         run = entities["run"]
 
-        epochs_path = make_epochs_path(config, **entities, desc="cleaned")
+        epochs_path = make_epochs_path(config, **entities)
         inverse_path = make_inverse_operator_path(
             config,
             **entities,
@@ -4795,7 +4796,7 @@ def extract_epoch_label_time_courses_for_recording(
     mode = _noise_cov_mode(config, noise_cov_mode)
 
     if epochs_path is None:
-        epochs_path = make_epochs_path(config, **entities, desc="cleaned")
+        epochs_path = make_epochs_path(config, **entities)
     epochs_path = Path(epochs_path)
 
     if inverse_path is None:

@@ -1770,6 +1770,11 @@ def create_scaled_template_subject(
     derivative path. QC values and scale factors are written to a provenance
     file in the subject directory.
     """
+    if importlib.util.find_spec("nibabel") is None:
+        raise ModuleNotFoundError(
+            "nibabel is required to read FreeSurfer surfaces. "
+            "Install it with: pip install nibabel"
+        )
     subject = _subject_label(subject)
     settings = anatomy_for_subject(config, subject)
     if settings.mode != "scaled_template":

@@ -122,7 +122,7 @@ pip install -e ".[dev,qt]"
 Windows (PowerShell), one block, run in order:
 
 ```powershell
-mkdir ~\MEEG; cd ~\MEEG
+New-Item -ItemType Directory -Force ~\MEEG | Out-Null; cd ~\MEEG
 git clone https://github.com/MEG-Group-Heidelberg/meeg-pipeline.git
 py -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -179,8 +179,9 @@ In every new terminal, activate the environment again
 (`source ~/MEEG/.venv/bin/activate` on macOS/Linux, `~\MEEG\.venv\Scripts\Activate.ps1`
 on Windows) before using `meegpipe`.
 
-Optional extras. Each block is complete on its own (macOS/Linux; on Windows
-use `cd ~\MEEG\meeg-pipeline` instead). Install only what you need:
+Optional extras. Each block is complete on its own (macOS/Linux; in Windows
+PowerShell run `cd ~\MEEG\meeg-pipeline` first and then the `pip install` part,
+because PowerShell 5.1 does not know `&&`). Install only what you need:
 
 Autoreject-based epoch cleaning:
 
@@ -1267,10 +1268,17 @@ FreeSurfer installation are needed, so it also works on Windows. It downloads ab
 1.7 GB on first use into `~/mne_data` (the MNE server can be slow) and takes a few
 minutes afterwards.
 
+Run the commands from the repository folder with the virtual environment active
+(macOS/Linux and Windows PowerShell alike). The test project is created inside the
+repository folder and ignored by git; delete it when you are done.
+
 ```bash
+cd ~/MEEG/meeg-pipeline
 python scripts/make_test_project.py pipeline-test-project
 python scripts/smoke_test.py pipeline-test-project
 ```
+
+On Windows PowerShell use `cd ~\MEEG\meeg-pipeline` for the first line.
 
 `make_test_project.py` builds a small project with three pseudo-subjects, an
 empty-room recording and fsaverage scaled to the head shape (`scaled_template`).

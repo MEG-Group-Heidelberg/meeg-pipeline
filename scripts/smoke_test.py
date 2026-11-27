@@ -86,6 +86,12 @@ def run_notebook(path: Path, project: Path) -> tuple[str, str]:
     notebook = json.loads(path.read_text(encoding="utf-8"))
     FAILED_ROWS.clear()
     namespace: dict = {"__name__": "__main__", "display": _display}
+    try:
+        import IPython.display
+
+        IPython.display.display = _display  # cells do `from IPython.display import display`
+    except ImportError:
+        pass
     os.chdir(project / "notebooks" / path.parent.name)
     for index, cell in enumerate(notebook["cells"]):
         if cell["cell_type"] != "code":
@@ -94,7 +100,10 @@ def run_notebook(path: Path, project: Path) -> tuple[str, str]:
         if not source.strip():
             continue
         try:
+            # Template cells import IPython's display, which would bypass the failure check.
+            namespace["display"] = _display
             exec(compile(source, f"{path.name}[cell {index}]", "exec"), namespace)
+            namespace["display"] = _display
             # Evaluate a trailing bare expression like a notebook would, to catch errors in it.
             last = source.strip().splitlines()[-1]
             if last and not last.startswith((" ", "#", ")", "]", "}")) and "=" not in last.split("(")[0] and not last.startswith(
@@ -140,8 +149,13 @@ def main(argv: list[str] | None = None) -> int:
     if not (project / "configs" / "local.yaml").exists():
         raise SystemExit(f"{project} is not a project (configs/local.yaml missing).")
 
+    import importlib.util
+
     import meeg_pipeline
     import mne
+
+    if importlib.util.find_spec("nibabel") is None:
+        raise SystemExit("nibabel is missing. Run: pip install -e . (or pip install nibabel)")
 
     notebooks_root = project / "notebooks"
     rows: list[tuple[str, str, str, float, str]] = []

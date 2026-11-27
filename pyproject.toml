@@ -15,6 +15,7 @@ dependencies = [
     "mne",
     "mne-bids",
     "mne-connectivity",
+    "nibabel",
     "numpy",
     "pandas",
     "pyyaml",
@@ -40,7 +41,6 @@ qt = [
 ]
 
 anatomy = [
-    "nibabel",
     "vtk",
     "pyvista",
 ]
@@ -57,6 +57,9 @@ all = [
     "mne-qt-browser",
     "pyqt6",
     "pyqtgraph",
+    "pyvistaqt",
+    "vtk",
+    "pyvista",
     "autoreject",
 ]
 

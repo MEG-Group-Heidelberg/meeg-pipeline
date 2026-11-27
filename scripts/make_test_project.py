@@ -17,6 +17,7 @@ Then run ``python scripts/smoke_test.py TARGET_DIR``.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -74,6 +75,8 @@ stats:
 
 
 def make_test_project(target: Path) -> Path:
+    if importlib.util.find_spec("nibabel") is None:
+        raise SystemExit("nibabel is missing. Run: pip install -e . (or pip install nibabel)")
     target = Path(target).resolve()
     if (target / "configs" / "local.yaml").exists():
         raise SystemExit(f"{target} already is a project. Choose a new folder or delete it first.")

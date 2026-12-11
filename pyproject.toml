@@ -12,6 +12,7 @@ authors = [
     { name = "Léon Bartosch" }
 ]
 dependencies = [
+    "h5io",
     "mne",
     "mne-bids",
     "mne-connectivity",

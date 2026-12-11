@@ -25,6 +25,8 @@ env/
 
 # Data/results should not go into the library repo
 pipeline-test-project/
+tutorial-project/
+group-project/
 data/
 sourcedata/
 derivatives/

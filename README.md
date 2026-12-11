@@ -1282,6 +1282,8 @@ On Windows PowerShell use `cd ~\MEEG\meeg-pipeline` for the first line.
 
 A step-by-step guide for testing on Windows (in German, from installation to
 interactive windows) is in [docs/tutorial-windows-test.md](docs/tutorial-windows-test.md).
+It is followed by [tutorial 2](docs/tutorial-2-einzelanalyse.md) (one subject, interactive) and
+[tutorial 3](docs/tutorial-3-gruppenanalyse.md) (group analysis of a public dataset).
 
 `make_test_project.py` builds a small project with three pseudo-subjects, an
 empty-room recording and fsaverage scaled to the head shape (`scaled_template`).

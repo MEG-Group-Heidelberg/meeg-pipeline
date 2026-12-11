@@ -199,6 +199,11 @@ def condition_indices_from_mne_epochs(
         return _metadata_query_indices(epochs.metadata, condition).astype(int).tolist()
 
     if isinstance(condition, (list, tuple, set)):
+        # Prefer the trigger values in the metadata: the codes in ``epochs.events`` are
+        # renumbered from the event names and need not equal the trigger values.
+        metadata = epochs.metadata
+        if metadata is not None and {"event_code", "value", "event_id"} & set(metadata.columns):
+            return _event_value_indices_from_dataframe(metadata, condition).astype(int).tolist()
         return event_value_indices_from_mne_epochs(epochs, condition)
 
     raise TypeError(

@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -111,7 +112,9 @@ def make_test_project(target: Path) -> Path:
     # fsaverage goes straight into the project's SUBJECTS_DIR (writable, no FreeSurfer needed).
     subjects_dir = target / "derivatives" / "freesurfer" / "subjects"
     subjects_dir.mkdir(parents=True, exist_ok=True)
-    mne.datasets.fetch_fsaverage(subjects_dir=subjects_dir, verbose=False)
+    # Download once into the MNE data folder (~/mne_data), then copy into the project.
+    fsaverage = Path(mne.datasets.fetch_fsaverage(verbose=False))
+    shutil.copytree(fsaverage, subjects_dir / "fsaverage", dirs_exist_ok=True)
 
     # Per-subject anatomy overrides (all pseudo-subjects use the scaled template).
     config_path = target / "configs" / "local.yaml"

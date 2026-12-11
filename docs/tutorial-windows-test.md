@@ -168,6 +168,9 @@ PASS    cli:bad-channels-detect
 PASS    6_group_statistics/01_source_cluster_tests.ipynb
 ```
 
+In der letzten Zeile steht das Gesamtergebnis: `RESULT: all 16 steps passed.` oder
+`RESULT: ... steps FAILED`.
+
 Ziel: **alle 16 Schritte `PASS`**. Das Ergebnis steht außerdem in
 `pipeline-test-project\smoke_test_report.md`. Diese Datei schickst du in jedem
 Fall zurück, auch wenn alles `PASS` ist.
@@ -213,6 +216,10 @@ Umgebung. Beenden: im PowerShell-Fenster **Strg+C**.
 3. Ein Notebook öffnen und die Zellen ausführen. Je nach PyCharm-Version und
    Lizenz kann PyCharm Notebooks nur anzeigen, aber nicht ausführen; dann bitte
    JupyterLab oder VS Code nehmen.
+
+> Kommt `ModuleNotFoundError: No module named 'meeg_pipeline'`, ist der falsche Kernel
+> aktiv: Bitte **keine** Pakete nachinstallieren, sondern die Umgebung `MEEG\.venv`
+> auswählen.
 
 Die Menüs heißen in den Programmen unterschiedlich. „Alle Zellen ausführen“ ist in
 JupyterLab **Run → Run All Cells**, in VS Code der Knopf **Run All** über dem
@@ -289,7 +296,12 @@ Bitte schicke zurück:
 Wenn ein Schritt nicht klappt: nicht lange selbst reparieren, sondern notieren und
 mit dem nächsten Schritt weitermachen, soweit das geht.
 
-## 7. Aufräumen (nach Rückmeldung)
+## 7. Wie es weitergeht
+
+- [Tutorial 2: Eine Person komplett analysieren](tutorial-2-einzelanalyse.md)
+- [Tutorial 3: Eine Gruppe analysieren](tutorial-3-gruppenanalyse.md)
+
+## 8. Aufräumen (erst nach dem letzten Tutorial)
 
 Alles, was dieser Test angelegt hat, liegt in zwei Ordnern. Zum Entfernen:
 

@@ -125,10 +125,13 @@ def run_cli(command: str, project: Path) -> tuple[str, str]:
     import subprocess
 
     config_path = project / "configs" / "local.yaml"
-    subjects = sorted(p.name.removeprefix("sub-") for p in (project / "sourcedata").glob("sub-*") if p.name != "sub-emptyroom")
-    for subject in subjects:
+    recordings = sorted(
+        (path.parts[-3].removeprefix("sub-"), path.name.removeprefix("task-"))
+        for path in (project / "sourcedata").glob("sub-*/meg/task-*")
+    )
+    for subject, task in recordings:
         completed = subprocess.run(
-            [sys.executable, "-m", "meeg_pipeline", command, "--config", str(config_path), "--subject", subject, "--task", "audvis"],
+            [sys.executable, "-m", "meeg_pipeline", command, "--config", str(config_path), "--subject", subject, "--task", task],
             capture_output=True,
             text=True,
             cwd=project,
@@ -141,8 +144,9 @@ def run_cli(command: str, project: Path) -> tuple[str, str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("project", type=Path, help="Test project created by make_test_project.py")
+    parser.add_argument("project", type=Path, help="Test project created by one of the make_*_project.py scripts")
     parser.add_argument("--keep-going", action="store_true", help="Continue after a failing notebook.")
+    parser.add_argument("--skip", action="append", default=[], help="Skip steps whose name contains this text (repeatable).")
     args = parser.parse_args(argv)
 
     project = args.project.resolve()
@@ -160,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
     notebooks_root = project / "notebooks"
     rows: list[tuple[str, str, str, float, str]] = []
     for relative, comment in NOTEBOOKS:
+        if any(text in relative for text in args.skip):
+            continue
         path = notebooks_root / relative
         if not relative.startswith("cli:") and not path.exists():
             rows.append((relative, comment, "MISSING", 0.0, "notebook not found in the project"))
@@ -198,7 +204,12 @@ def main(argv: list[str] | None = None) -> int:
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\nReport written to {report}")
     print("\n".join(f"{r[2]:7} {r[0]}" for r in rows))
-    return 0 if all(r[2] == "PASS" for r in rows) else 1
+    n_failed = sum(r[2] != "PASS" for r in rows)
+    if n_failed:
+        print(f"\nRESULT: {n_failed} of {len(rows)} steps FAILED. Details are in {report}")
+    else:
+        print(f"\nRESULT: all {len(rows)} steps passed.")
+    return 1 if n_failed else 0
 
 
 if __name__ == "__main__":
